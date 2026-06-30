@@ -1,73 +1,84 @@
 import type { Metadata } from "next";
-import { Poppins, Inter } from "next/font/google";
+import { Inter, Space_Grotesk, Poppins } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
-
-const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  display: "swap",
-});
+import { ThemeProvider } from "@/components/theme-provider";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dvsmart.com.pk"),
-  title: {
-    default: "DV Smart | Engineering Smarter Solutions for Tomorrow",
-    template: "%s | DV Smart",
-  },
+  title: "Davaam Life | Sustainable Technology for a Better Pakistan",
   description:
-    "DV Smart is a Pakistan-based industrial engineering company specializing in smart industrial machines — solar auto cleaning, smart vending, industrial automation and custom engineering solutions.",
+    "Davaam Life manufactures smart refill stations, sanitary vending machines, and sustainable automation solutions across Pakistan. Engineered locally. Built for impact.",
   keywords: [
-    "DV Smart",
-    "industrial machines Pakistan",
-    "solar auto cleaning machine",
-    "smart vending machine",
-    "industrial automation",
-    "custom engineering Pakistan",
-    "engineering company Pakistan",
-    "Ayaz DV Smart",
-    "manufacturing automation",
+    "Davaam Life",
+    "smart refill stations",
+    "sanitary vending machines",
+    "sustainable technology Pakistan",
+    "RFID payment",
+    "IoT machines",
+    "refill stations Pakistan",
+    "eco-friendly automation",
   ],
-  authors: [{ name: "Ayaz — DV Smart" }],
-  creator: "DV Smart",
-  publisher: "DV Smart",
-  icons: {
-    icon: "/favicon.svg",
+  authors: [{ name: "Davaam Life" }],
+  metadataBase: new URL("https://davaam.life"),
+  alternates: {
+    canonical: "https://davaam.life/",
   },
   openGraph: {
-    title: "DV Smart | Engineering Smarter Solutions for Tomorrow",
+    title: "Davaam Life | Sustainable Technology for a Better Pakistan",
     description:
-      "DV Smart designs and manufactures intelligent industrial machines that improve productivity, automate operations, and deliver reliable engineering solutions.",
-    url: "https://dvsmart.com.pk",
-    siteName: "DV Smart",
+      "Smart refill stations, sanitary vending machines, and sustainable automation solutions engineered in Pakistan.",
+    url: "https://davaam.life",
+    siteName: "Davaam Life",
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "DV Smart | Engineering Smarter Solutions for Tomorrow",
+    title: "Davaam Life | Sustainable Technology for a Better Pakistan",
     description:
-      "Smart industrial machines engineered in Pakistan — solar auto cleaning, smart vending, automation and custom manufacturing.",
+      "Smart refill stations, sanitary vending machines, and sustainable automation solutions engineered in Pakistan.",
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Davaam Life",
+  url: "https://davaam.life",
+  description:
+    "Davaam Life designs and manufactures smart refill stations, sanitary vending machines, and sustainable automation solutions across Pakistan.",
+  areaServed: "Pakistan",
+  knowsAbout: [
+    "Sustainable Technology",
+    "Smart Refill Stations",
+    "Sanitary Vending Machines",
+    "RFID Payment Systems",
+    "IoT Enabled Machines",
+  ],
 };
 
 export default function RootLayout({
@@ -77,12 +88,25 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body
-        className={`${poppins.variable} ${inter.variable} antialiased bg-white text-charcoal font-body`}
+        className={`${inter.variable} ${spaceGrotesk.variable} ${poppins.variable} antialiased bg-background text-foreground`}
       >
-        {children}
-        <Toaster />
-        <SonnerToaster position="bottom-right" />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+          <Toaster />
+          <SonnerToaster position="top-center" richColors />
+        </ThemeProvider>
       </body>
     </html>
   );

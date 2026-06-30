@@ -1,47 +1,37 @@
-import Navbar from "@/components/sections/Navbar";
-import Hero from "@/components/sections/Hero";
-import TrustBar from "@/components/sections/TrustBar";
-import About from "@/components/sections/About";
-import FeaturedMachines from "@/components/sections/FeaturedMachines";
-import WhyChooseUs from "@/components/sections/WhyChooseUs";
-import ManufacturingProcess from "@/components/sections/ManufacturingProcess";
-import FeaturedProjects from "@/components/sections/FeaturedProjects";
-import Industries from "@/components/sections/Industries";
-import Testimonials from "@/components/sections/Testimonials";
-import CTABanner from "@/components/sections/CTABanner";
-import FAQ from "@/components/sections/FAQ";
-import Contact from "@/components/sections/Contact";
-import Footer from "@/components/sections/Footer";
-import WhatsAppButton from "@/components/floating/WhatsAppButton";
-import BackToTop from "@/components/floating/BackToTop";
-import StickyQuoteButton from "@/components/floating/StickyQuoteButton";
-import InquiryPopup from "@/components/floating/InquiryPopup";
+import { Navbar } from "@/components/site/navbar";
+import { Hero } from "@/components/site/hero";
+import { AboutHome } from "@/components/site/about-home";
+import { Solutions } from "@/components/site/solutions";
+import { HowItWorks } from "@/components/site/how-it-works";
+import { WhyChoose } from "@/components/site/why-choose";
+import { Sustainability } from "@/components/site/sustainability";
+import { Industries } from "@/components/site/industries";
+import { MobileApp } from "@/components/site/mobile-app";
+import { Testimonials } from "@/components/site/testimonials";
+import { Partners } from "@/components/site/partners";
+import { Achievements } from "@/components/site/achievements";
+import { CTA } from "@/components/site/cta";
+import { Footer } from "@/components/site/footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="relative flex min-h-screen flex-col bg-background">
       <Navbar />
       <main className="flex-1">
         <Hero />
-        <TrustBar />
-        <About />
-        <FeaturedMachines />
-        <WhyChooseUs />
-        <ManufacturingProcess />
-        <FeaturedProjects />
+        <AboutHome />
+        <Solutions />
+        <HowItWorks />
+        <WhyChoose />
+        <Sustainability />
         <Industries />
+        <MobileApp />
         <Testimonials />
-        <CTABanner />
-        <FAQ />
-        <Contact />
+        <Achievements />
+        <Partners />
+        <CTA />
       </main>
       <Footer />
-
-      {/* Floating widgets */}
-      <WhatsAppButton />
-      <BackToTop />
-      <StickyQuoteButton />
-      <InquiryPopup />
     </div>
   );
 }
